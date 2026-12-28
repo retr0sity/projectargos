@@ -49,3 +49,8 @@ crashlytics-build.properties
 # =============== #
 UserSettings/Layouts/default-6000.dwlt
 UserSettings/
+
+# The tests that run without Unity
+!ci/LogicTests/LogicTests.csproj
+ci/LogicTests/bin/
+ci/LogicTests/obj/

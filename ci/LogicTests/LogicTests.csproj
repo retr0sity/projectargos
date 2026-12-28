@@ -1,0 +1,22 @@
+<!-- Runs the game logic without Unity: UnityStubs.cs stands in for the few parts of the engine that it uses. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Scripts>$(MSBuildThisFileDirectory)../../Assets/ProgrammingTeamAssets/Scripts/</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)Core/Managers/HungerManager.cs" />
+    <Compile Include="$(Scripts)Core/Managers/MoodManager.cs" />
+    <Compile Include="$(Scripts)Core/Managers/PlayerWallet.cs" />
+    <Compile Include="$(Scripts)Core/Managers/CartManager.cs" />
+    <Compile Include="$(Scripts)Core/Managers/InventoryManager.cs" />
+    <Compile Include="$(Scripts)Core/Managers/QuestManager.cs" />
+    <Compile Include="$(Scripts)Core/Managers/FridgeManager.cs" />
+    <Compile Include="$(Scripts)Market/ProductData.cs" />
+    <Compile Include="$(Scripts)Interaction/RecipeDefinition.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
