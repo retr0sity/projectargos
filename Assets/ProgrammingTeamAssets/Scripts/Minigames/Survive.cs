@@ -27,8 +27,8 @@ public class Survive : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Check if any key is pressed
-        if (Input.anyKeyDown)
+        // Check if any key is pressed (after the last letter there is nothing left to type)
+        if (currentStep < sequence.Length && Input.anyKeyDown)
         {
             // Check if the correct key (matching the current step in the sequence) is pressed
             if (Input.GetKeyDown(sequence[currentStep].ToString()))

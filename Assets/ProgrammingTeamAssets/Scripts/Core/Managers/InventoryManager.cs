@@ -52,6 +52,12 @@ public class InventoryManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    /// <summary>Call from GameStateManager.ResetAllState().</summary>
+    public void ResetInventory()
+    {
+        items.Clear();
+    }
+
     /// <summary>
     /// Called by checkout — moves everything from cart into inventory.
     /// </summary>

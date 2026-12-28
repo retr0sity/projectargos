@@ -16,12 +16,20 @@ public class MoodManager : MonoBehaviour
     public float minMood = 0f;
     public float maxMood = 100f;
     public float moodChangeAmount = 10f;
+    private float startingMood;
 
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        startingMood = mood;
+    }
+
+    /// <summary>Call from GameStateManager.ResetAllState().</summary>
+    public void ResetMood()
+    {
+        mood = startingMood;
     }
 
     public void IncreaseMood()

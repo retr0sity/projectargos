@@ -242,7 +242,8 @@ public class CashierInteractable : MonoBehaviour
 
     void OnCartRemoveItem(CartManager.CartItem item)
     {
-        CartManager.Instance.items.Remove(item);
+        // Through the cart, so that the total goes down as well
+        CartManager.Instance.RemoveItem(CartManager.Instance.items.IndexOf(item));
 
         if (CartManager.Instance.items.Count == 0)
         {

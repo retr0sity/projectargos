@@ -44,6 +44,7 @@ public class CartManager : MonoBehaviour
         if (index < 0 || index >= items.Count) return;
         Total -= items[index].price;
         items.RemoveAt(index);
+        if (items.Count == 0) Total = 0f; // no rounding error left behind
     }
 
     public void Clear()
