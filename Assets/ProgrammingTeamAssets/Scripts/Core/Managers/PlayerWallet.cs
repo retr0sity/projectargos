@@ -9,12 +9,20 @@ public class PlayerWallet : MonoBehaviour
 
     [Header("Starting Balance")]
     public float balance = 20f;
+    private float startingBalance;
 
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        startingBalance = balance;
+    }
+
+    /// <summary>Call from GameStateManager.ResetAllState().</summary>
+    public void ResetWallet()
+    {
+        balance = startingBalance;
     }
 
     public bool CanAfford(float amount) => balance >= amount;

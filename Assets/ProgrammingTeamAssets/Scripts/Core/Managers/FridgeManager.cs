@@ -73,6 +73,14 @@ public class FridgeManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    /// <summary>Call from GameStateManager.ResetAllState(). Does not create a fridge if there is none yet.</summary>
+    public static void ResetFridge()
+    {
+        if (instance == null) return;
+        instance.storedIngredients.Clear();
+        instance.pendingMeal = null;
+    }
+
     public int StoreAllIngredientsFromInventory(InventoryManager inventoryManager)
     {
         if (inventoryManager == null)

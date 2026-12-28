@@ -92,6 +92,7 @@ public class BadEndingManager : MonoBehaviour
 
     public void ResetBadEnding()
     {
+        StopAllCoroutines(); // the player may have gone to the menu halfway
         hasTriggered = false;
     }
 }

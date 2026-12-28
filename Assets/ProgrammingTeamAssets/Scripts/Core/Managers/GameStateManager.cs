@@ -139,7 +139,7 @@ public class GameStateManager : MonoBehaviour
 
     public void LoadCredits()
     {
-        SceneManager.LoadScene("09_Credits");
+        SceneManager.LoadScene("Credits");
     }
 
     public bool HasPortalBeenUsed(string portalID) => usedPortals.Contains(portalID);
@@ -169,8 +169,21 @@ public class GameStateManager : MonoBehaviour
         returnStack.Clear(); // wipe the whole stack on reset
 
         SceneManager.sceneLoaded -= OnReturnSceneLoaded;
-        HungerManager.Instance?.ResetHunger();
         firedTriggers.Clear();
+        learnedRecipes.Clear();
+
+        // These live on between scenes, so a new game has to start them again.
+        // Not with "?.": Unity objects that were destroyed are only equal to null with "==".
+        if (HungerManager.Instance != null) HungerManager.Instance.ResetHunger();
+        if (MoodManager.Instance != null) MoodManager.Instance.ResetMood();
+        if (PlayerWallet.Instance != null) PlayerWallet.Instance.ResetWallet();
+        if (CartManager.Instance != null) CartManager.Instance.Clear();
+        if (InventoryManager.Instance != null) InventoryManager.Instance.ResetInventory();
+        FridgeManager.ResetFridge();
+        if (QuestManager.Instance != null) QuestManager.Instance.ResetQuest();
+        if (BadEndingManager.Instance != null) BadEndingManager.Instance.ResetBadEnding();
+        QuestCompletionHandler completion = FindObjectOfType<QuestCompletionHandler>();
+        if (completion != null) completion.ResetCompletion();
 
         Debug.Log("[GSM] Global state reset for main menu.");
         badEndingTimerActive = false;

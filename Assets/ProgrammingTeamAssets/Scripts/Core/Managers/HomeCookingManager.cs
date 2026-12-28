@@ -663,6 +663,7 @@ public class HomeCookingManager : MonoBehaviour
     private void EatCompletedMeal()
     {
         TeleportPlayerToChair();
+        HungerManager.Instance?.Eat(); // the same as eating it from the inventory
 
         if (MoodManager.Instance != null)
         {

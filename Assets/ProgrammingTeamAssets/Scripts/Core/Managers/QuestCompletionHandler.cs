@@ -117,8 +117,9 @@ public class QuestCompletionHandler : MonoBehaviour
             SceneManager.LoadScene(sceneName);
     }
 
-    public void Reset()
+    public void ResetCompletion()
     {
+        StopAllCoroutines(); // the player may have gone to the menu halfway
         hasTriggered = false;
         lastCheckedStage = 0;
     }

@@ -62,6 +62,27 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Development_Game/Home.unity
     guid: d31022f8d8d8e6c4f82965bd165e2679
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/BadEnding.unity
+    guid: 5883a4eac39b66a4c92605e80c8f063a
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/CloseupMarket.unity
+    guid: 7a0a2ad7d80a98acd99cada1f903b7b5
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/ElevatorToCity.unity
+    guid: cfa086cb124d268e4b6fa1187d65e6fb
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/ElevatorToFloor.unity
+    guid: 48383ee38548a80aa9d9b1ec456aacd3
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/FinalBoss.unity
+    guid: 190cac0ee6183f5dab3f6fcc1ed58873
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/Floor.unity
+    guid: 3ca8732d887f5b158b096d75c7f8d5dd
+  - enabled: 1
+    path: Assets/Scenes/Development_Game/GoodEnding.unity
+    guid: e36d1cffec875aa57b1798058fd8dbb0
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: ee04d4b4b94aa364ea15ab4e3eaee9b7, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 06d65be184014fd418cb64948ea882b9, type: 2}

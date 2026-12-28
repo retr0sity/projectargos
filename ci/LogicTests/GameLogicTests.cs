@@ -153,6 +153,38 @@ public class GameLogicTests
     }
 
     [Test]
+    public void EmptyCartCostsNothing()
+    {
+        foreach (float price in new[] { 0.1f, 0.2f, 0.7f }) cart.AddItem(new ProductData("Milk", price));
+        while (cart.items.Count > 0) cart.RemoveItem(0);
+        Assert.That(cart.Total, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void ResettingGivesTheStartingValuesBack()
+    {
+        wallet.Spend(15);
+        mood.DecreaseMood();
+        inventory.AddIngredient("Milk");
+        fridge.StoreAllIngredientsFromInventory(inventory);
+        fridge.TryStartRecipe(Recipe(("Milk", 1)));
+        inventory.AddIngredient("Eggs");
+        fridge.StoreAllIngredientsFromInventory(inventory);
+        inventory.AddIngredient("Eggs");
+
+        wallet.ResetWallet();
+        mood.ResetMood();
+        inventory.ResetInventory();
+        FridgeManager.ResetFridge();
+
+        Assert.That(wallet.balance, Is.EqualTo(20));
+        Assert.That(mood.mood, Is.EqualTo(50));
+        Assert.That(inventory.items, Is.Empty);
+        Assert.That(fridge.StoredIngredients, Is.Empty);
+        Assert.That(fridge.HasPendingMeal(), Is.False);
+    }
+
+    [Test]
     public void IngredientsCannotBeEaten()
     {
         inventory.AddIngredient("Eggs");
